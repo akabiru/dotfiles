@@ -10,15 +10,15 @@
 # Progress shows on the tmux agent strip; prefix+A jumps to the pane.
 customCommands:
   services:
-    - name: "Op: recreate backend + frontend + backend-test"
+    - name: "OP: RECREATE backend + frontend + backend-test"
       command: "tmux-job -n recreate bin/compose up -d backend frontend backend-test --force-recreate"
       serviceNames: [] # empty = available no matter which service row is selected
       attach: false
-    - name: "Op: setup backend + frontend services"
+    - name: "OP: SETUP backend + frontend services"
       command: "tmux-job -n setup bin/compose setup" # backend setup + frontend & hocuspocus npm install
       serviceNames: []
       attach: false
-    - name: "Op: restart backend + frontend services"
+    - name: "OP: RESTART backend + frontend services"
       command: "tmux-job -n restart bin/compose up -d backend frontend --force-recreate"
       serviceNames: []
       attach: false
