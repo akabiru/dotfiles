@@ -106,6 +106,7 @@ Once a debug session is running (`<leader>Xn`), the general `<leader>d…` keyma
 | `<leader>gB` | Toggle inline current-line blame virtual text (gitsigns) |
 | `<leader>gL` | Preview the GitHub PR that introduced the current line — `PR #N • title` (requires `gh` CLI) |
 | `<leader>gO` | Preview that PR and open it in the browser (requires `gh` CLI) |
+| `<leader>gC` | Open the commit that last touched the current line (blame) on GitHub (requires `gh` CLI) |
 | `<leader>D` | Open Lazydocker in a floating window (lazydocker.nvim) |
 | `co` / `ct` / `cb` / `c0` | In a conflicted file: accept ours / theirs / both / none (git-conflict) |
 | `]x` / `[x` | Jump to next / previous merge conflict (git-conflict) |

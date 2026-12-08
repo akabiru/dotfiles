@@ -1,8 +1,7 @@
 -- Enable inline current-line git blame (GitLens-style virtual text at EOL)
 -- See: https://github.com/lewis6991/gitsigns.nvim
--- Resolve the merged PR that introduced the line under the cursor.
--- Returns a { number, title, url } table, or nil (after notifying why).
-local function pr_for_line()
+-- Commit that last touched the line under the cursor, or nil (after notifying why).
+local function blame_sha()
   local file = vim.fn.expand("%:p")
   if file == "" then
     return
@@ -20,6 +19,16 @@ local function pr_for_line()
   local sha = blame[1]:match("^(%S+)")
   if not sha or sha:match("^0+$") then
     vim.notify("Line is uncommitted", vim.log.levels.INFO)
+    return
+  end
+  return sha
+end
+
+-- Resolve the merged PR that introduced the line under the cursor.
+-- Returns a { number, title, url } table, or nil (after notifying why).
+local function pr_for_line()
+  local sha = blame_sha()
+  if not sha then
     return
   end
 
@@ -54,6 +63,20 @@ local function show_pr_for_line(opts)
   end
 end
 
+local function open_blame_commit()
+  local sha = blame_sha()
+  if not sha then
+    return
+  end
+  vim.system({ "gh", "browse", sha }, { cwd = vim.fn.expand("%:p:h") }, function(out)
+    if out.code ~= 0 then
+      vim.schedule(function()
+        vim.notify("gh browse failed:\n" .. (out.stderr or ""), vim.log.levels.ERROR)
+      end)
+    end
+  end)
+end
+
 return {
   "lewis6991/gitsigns.nvim",
   opts = {
@@ -73,5 +96,6 @@ return {
     -- the line-PR lookup lives on <leader>gL/<leader>gO to avoid the clash.
     { "<leader>gL", function() show_pr_for_line() end, desc = "Preview GitHub PR for current line" },
     { "<leader>gO", function() show_pr_for_line({ open = true }) end, desc = "Open GitHub PR for current line in browser" },
+    { "<leader>gC", open_blame_commit, desc = "Open blame commit for current line on GitHub" },
   },
 }
